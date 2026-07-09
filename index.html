@@ -3,32 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atelier Pigments — Luxury Wall Paint & Premium Architectural Finishes</title>
-  <meta name="description" content="Experience premium designer wall paint, Roman Limewash, and Venetian Plaster. Visualize finishes in real-time with our interactive room customizer.">
+  <title>Aura Canvas — Premium Fine Art & Acrylic Exhibition</title>
+  <meta name="description" content="Explore the tactile depth of Evelyn Vane's floral and cultural acrylic compositions. Thick impasto strokes, rich mineral pigments, and light-refracting textures.">
   
   <!-- Premium Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
 
-  <!-- Fixed Interactive Liquid Paint Bleed Canvas -->
+  <!-- Hidden SVG Impasto Filter for Acrylic Paint Texture -->
+  <svg style="position: absolute; width: 0; height: 0; pointer-events: none;" width="0" height="0">
+    <defs>
+      <filter id="impasto-filter" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+        <feSpecularLighting in="displaced" specularExponent="24" specularConstant="1.6" surfaceScale="6" lighting-color="#ffffff" result="light">
+          <feDistantLight azimuth="135" elevation="50" />
+        </feSpecularLighting>
+        <feComposite in="SourceGraphic" in2="light" operator="arithmetic" k1="0.85" k2="0.7" k3="0" k4="0" result="composite" />
+        <feBlend in="composite" in2="SourceGraphic" mode="normal" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Fixed Interactive Liquid Paint Canvas -->
   <canvas id="fluid-paint-canvas" class="fluid-paint-canvas"></canvas>
+
+  <!-- Floating Paint Particle Rain Canvas -->
+  <canvas id="particle-rain-canvas" class="particle-rain-canvas"></canvas>
 
   <!-- Fixed Paint Stream Bezier Overlay -->
   <svg id="paint-stream-svg" class="paint-stream-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-    <path id="paint-stream-path" d="" fill="none" stroke-width="4" stroke-linecap="round"></path>
+    <path id="paint-stream-path" class="paint-stream-path" d="" fill="none" stroke-width="4" stroke-linecap="round"></path>
   </svg>
 
   <!-- Custom Liquid Magnetic Cursor -->
   <div class="custom-cursor" id="custom-cursor">
     <div class="cursor-dot"></div>
     <div class="cursor-ring"></div>
-    <span class="cursor-text">APPLY</span>
+    <span class="cursor-text">VIEW</span>
   </div>
 
   <!-- Luxury Count-up Preloader -->
@@ -36,24 +54,25 @@
     <div class="preloader-bg-left"></div>
     <div class="preloader-bg-right"></div>
     <div class="preloader-content">
-      <div class="preloader-subtitle">ATELIER PIGMENTS</div>
+      <div class="preloader-subtitle">AURA CANVAS</div>
       <div class="preloader-number" id="preloader-percentage">00</div>
       <div class="preloader-line">
         <div class="preloader-progress" id="preloader-progress"></div>
       </div>
-      <div class="preloader-tagline">ARCHITECTURAL DESIGNER FINISHES</div>
+      <div class="preloader-tagline">ORIGINAL ACRYLIC EXHIBITION</div>
     </div>
   </div>
 
   <!-- Luxury Navigation Header -->
   <header class="header" id="header">
     <div class="header-logo hover-target" data-hover-type="magnetic">
-      <a href="#">ATELIER <span>PIGMENTS</span></a>
+      <a href="#">AURA <span>CANVAS</span></a>
     </div>
     <nav class="nav-menu">
-      <button class="nav-btn-scroll hover-target" data-scene="minerals" data-hover-type="text">THE COATINGS</button>
-      <button class="nav-btn-scroll hover-target" data-scene="visualizer" data-hover-type="text">ROOM VISUALIZER</button>
-      <button class="nav-btn-scroll hover-target" data-scene="catalog" data-hover-type="text">SWATCH CATALOG</button>
+      <button class="nav-btn-scroll hover-target" data-scene="studio" data-hover-type="text">STUDIO</button>
+      <button class="nav-btn-scroll hover-target" data-scene="collection" data-hover-type="text">GALLERY</button>
+      <button class="nav-btn-scroll hover-target" data-scene="visualizer" data-hover-type="text">EXHIBITION</button>
+      <button class="nav-btn-scroll hover-target" data-scene="catalog" data-hover-type="text">ACQUIRE</button>
     </nav>
     <div class="header-actions">
       <button class="cart-toggle hover-target" id="cart-toggle-btn" data-hover-type="magnetic" aria-label="Open Cart">
@@ -70,297 +89,335 @@
   <!-- SCROLLYTELLING CONTAINER -->
   <div class="scrollytelling-container" id="scrollytelling-container">
 
-    <!-- CHAPTER 1: THE VISION (HERO) -->
+    <!-- CHAPTER 1: THE VERNISSAGE (HERO) -->
     <div class="story-scene active" id="scene-hero">
       <div class="hero-bg-glow"></div>
       <div class="hero-container">
         <div class="hero-text-wrap">
           <div class="overflow-hidden">
-            <h2 class="hero-subtitle">PREMIUM WALL COATINGS</h2>
+            <h2 class="hero-subtitle">EVELYN VANE / SEVEN ORIGINAL MASTERPIECES</h2>
           </div>
           <div class="overflow-hidden title-container-3d">
-            <!-- Luxury white text with masked 3D rotation reveals -->
-            <h1 class="hero-title white-title-3d" id="hero-title-reveal">THE ARCHITECTURE OF PURE COLOR.</h1>
+            <h1 class="hero-title white-title-3d" id="hero-title-reveal">WHERE PAINT BREATHES AND CANVAS LIVES.</h1>
           </div>
           <div class="overflow-hidden hero-description-wrap">
             <p class="hero-description">
-              Elevate architectural spaces with slaked lime washes, polished Venetian plasters, and chalky velvet mattes. Infused with natural mineral pigments for deep, light-shifting interiors.
+              From vibrant Rajasthani goddesses to moody abstract portraits and serene winter landscapes. Seven canvases of tactile depth, knife-thick impasto, and mineral-pigment intensity.
             </p>
           </div>
           <div class="hero-cta-group overflow-hidden">
-            <button class="btn btn-primary btn-next-scene hover-target" data-scene="minerals" data-hover-type="magnetic">THE STORY OF MINERALS</button>
-            <button class="btn btn-secondary btn-next-scene hover-target" data-scene="visualizer" data-hover-type="text">PAINT ROOM LIVE</button>
+            <button class="btn btn-primary btn-next-scene hover-target" data-scene="studio" data-hover-type="magnetic">VISIT THE STUDIO</button>
+            <button class="btn btn-secondary btn-next-scene hover-target" data-scene="visualizer" data-hover-type="text">PREVIEW IN ROOM</button>
           </div>
         </div>
         
-        <!-- Hero Canister Card Showcase -->
-        <div class="hero-art-showcase hover-target" data-hover-type="art-card" id="hero-interactive-card">
-          <div class="art-card-inner">
-            <div class="art-card-glow"></div>
-            <img src="/assets/paint_can.png" alt="Atelier Canister Mockup" class="hero-art-img">
-            <div class="art-card-overlay">
-              <div class="overlay-details">
-                <span class="collection-tag">Atelier Formulation</span>
-                <h3 class="overlay-title">Roman Limewash</h3>
-                <span class="overlay-price">$185 / 5 Litres</span>
+        <!-- Hero Floating Gallery Carousel -->
+        <div class="hero-carousel-container" id="hero-carousel">
+          <div class="hero-carousel-track" id="hero-carousel-track">
+            <div class="carousel-card hover-target" data-hover-type="art-card">
+              <div class="carousel-card-inner">
+                <img src="/assets/painting4.png" alt="Rajasthani Goddess" class="carousel-img">
+              </div>
+            </div>
+            <div class="carousel-card hover-target" data-hover-type="art-card">
+              <div class="carousel-card-inner">
+                <img src="/assets/painting1.png" alt="Magnolia Symphony" class="carousel-img">
+              </div>
+            </div>
+            <div class="carousel-card hover-target" data-hover-type="art-card">
+              <div class="carousel-card-inner">
+                <img src="/assets/painting6.png" alt="Autumn Ember Walk" class="carousel-img">
+              </div>
+            </div>
+          </div>
+          <div class="carousel-indicators">
+            <span class="carousel-dot active"></span>
+            <span class="carousel-dot"></span>
+            <span class="carousel-dot"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 2: THE STUDIO (INTERACTIVE CANVAS) -->
+    <div class="story-scene" id="scene-studio">
+      <div class="story-wrapper scrollytelling-scene-wrap studio-scene-wrap">
+        <div class="story-left">
+          <div class="story-sticky-content">
+            <span class="section-tag">CHAPTER 02 / CREATION</span>
+            <h2 class="section-title white-title-3d story-scene-title">TACTILE BRUSHSTROKE STUDIO</h2>
+            <div class="section-divider" style="margin: 0 0 2rem;"></div>
+            <p class="story-body">
+              Experience thick, glossy impasto layers of professional fine art. Click and drag to paint with rich acrylic bristle textures rendered through a real-time SVG displacement shader.
+            </p>
+            
+            <div class="studio-controls">
+              <div class="control-group">
+                <label class="control-label">SELECT PALETTE PIGMENT</label>
+                <div class="studio-colors">
+                  <button class="studio-color-dot active hover-target" data-hover-type="magnetic" data-color="#db2777" style="background-color: #db2777;" aria-label="Magnolia Pink"></button>
+                  <button class="studio-color-dot hover-target" data-hover-type="magnetic" data-color="#1d2e44" style="background-color: #1d2e44;" aria-label="Cobalt Blue"></button>
+                  <button class="studio-color-dot hover-target" data-hover-type="magnetic" data-color="#c5a880" style="background-color: #c5a880;" aria-label="Gilded Gold"></button>
+                  <button class="studio-color-dot hover-target" data-hover-type="magnetic" data-color="#4a544c" style="background-color: #4a544c;" aria-label="Olive Leaf"></button>
+                  <button class="studio-color-dot hover-target" data-hover-type="magnetic" data-color="#e06c35" style="background-color: #e06c35;" aria-label="Saffron Orange"></button>
+                  <button class="studio-color-dot hover-target" data-hover-type="magnetic" data-color="#f8fafc" style="background-color: #f8fafc;" aria-label="Rose White"></button>
+                  <button class="studio-color-dot hover-target" data-hover-type="magnetic" data-color="#8b2252" style="background-color: #8b2252;" aria-label="Deep Crimson"></button>
+                </div>
+              </div>
+              <div class="control-group" style="margin-top: 1rem;">
+                <label class="control-label">BRUSH THICKNESS (<span id="brush-size-label">25px</span>)</label>
+                <input type="range" id="brush-size-slider" min="5" max="60" value="25" class="studio-slider">
+              </div>
+              <div class="studio-buttons" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                <button class="btn btn-secondary hover-target" data-hover-type="text" id="clear-studio-btn" style="padding: 0.8rem 1.6rem;">CLEAR CANVAS</button>
+                <button class="btn btn-primary hover-target" data-hover-type="magnetic" id="save-studio-btn" style="padding: 0.8rem 1.6rem;">EXPORT FILE</button>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- CHAPTER 2: THE MINERALS (EARTH STORY) -->
-    <div class="story-scene" id="scene-minerals">
-      <div class="story-wrapper scrollytelling-scene-wrap">
-        <!-- Left Side: Sticky Text -->
-        <div class="story-left">
-          <div class="story-sticky-content">
-            <span class="section-tag">CHAPTER 02 / ORIGIN</span>
-            <h2 class="section-title white-title-3d story-scene-title">BORN OF MINERALS, AGED IN EARTH</h2>
-            <div class="section-divider" style="margin: 0 0 2rem;"></div>
-            <p class="story-body">
-              At Atelier Pigments, we reject artificial synthetics. Our paint formulations begin with slaked, aged limestone pits, crushed Carrara marble powders, and organic mineral colorants sourced from Italian quarries.
-            </p>
-            <p class="story-body">
-              Led by pigmentologist Evelyn Vane, we produce paint collections that behave like structural masonry. They absorb and refract ambient lighting, creating textured walls that feel organic, alive, and historic.
-            </p>
-          </div>
-        </div>
-
-        <!-- Right Side: Overlapping 3D Floating Canvas Stack -->
-        <div class="story-right story-stack-container" id="minerals-stack">
-          <div class="story-image-card story-parallax-panel" data-speed="-0.5">
-            <div class="story-img-overlay"></div>
-            <img src="/assets/venetian_plaster.png" alt="Polished Venetian Plaster" class="story-img">
-            <span class="story-card-number">01 / VENETIAN PLASTER DEPTH</span>
-          </div>
-          <div class="story-image-card story-parallax-panel" data-speed="0.4">
-            <div class="story-img-overlay"></div>
-            <img src="/assets/roman_limewash.png" alt="Limewash Swatch texture" class="story-img">
-            <span class="story-card-number">02 / CHALKY MINERAL LAYER</span>
+        <div class="story-right studio-canvas-container">
+          <div class="studio-canvas-frame">
+            <canvas id="studio-drawing-canvas"></canvas>
+            <div class="canvas-wood-border"></div>
+            <div class="canvas-instructions">CLICK AND DRAG TO PAINT IMPASTO</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- CHAPTER 3: THE FORMULATION (ATELIER MIXING) -->
-    <div class="story-scene" id="scene-formulation">
-      <div class="story-wrapper scrollytelling-scene-wrap">
-        <!-- Left Side: Sticky Text -->
+    <!-- CHAPTER 3: THE EXHIBITION (MAGNIFYING PORTFOLIO) -->
+    <div class="story-scene" id="scene-collection">
+      <div class="story-wrapper scrollytelling-scene-wrap collection-scene-wrap">
         <div class="story-left">
           <div class="story-sticky-content">
-            <span class="section-tag">CHAPTER 03 / FORMULATION</span>
-            <h2 class="section-title white-title-3d story-scene-title">PIGMENTS INFUSED WITH SOLID DEPTH</h2>
+            <span class="section-tag">CHAPTER 03 / PORTFOLIO</span>
+            <h2 class="section-title white-title-3d story-scene-title">THE TEXTURE GALLERY</h2>
             <div class="section-divider" style="margin: 0 0 2rem;"></div>
             <p class="story-body">
-              Each pigment batch undergoes rigorous curation. Our mineral components are aged for a minimum of 24 months to enhance binders and durability naturally.
+              Seven canvases of raw physical depth. Hover over any painting to engage the microscopic texture loupe—study thick palette knife layers, linen weave, and raw pigment ridges.
             </p>
-            <p class="story-body">
-              We mix pure oxides of iron, burnt umber, and cobalt into the wet plaster. This ensures a deep, structural wall coat that shifts hues beautifully from cool morning light to warm sunset amber.
-            </p>
-            <div class="signature-box">
-              <span class="signature-text">Evelyn Vane</span>
-              <span class="signature-title">Master Pigment Chemist</span>
+            
+            <div class="collection-navigator" style="margin-top: 2rem;">
+              <button class="btn-nav-painting active hover-target" data-painting-idx="0" data-hover-type="text">01. Magnolia Symphony</button>
+              <button class="btn-nav-painting hover-target" data-painting-idx="1" data-hover-type="text">02. Gilded Blossoms</button>
+              <button class="btn-nav-painting hover-target" data-painting-idx="2" data-hover-type="text">03. Whispering Petals</button>
+              <button class="btn-nav-painting hover-target" data-painting-idx="3" data-hover-type="text">04. Rajasthani Goddess</button>
+              <button class="btn-nav-painting hover-target" data-painting-idx="4" data-hover-type="text">05. Ember Introspection</button>
+              <button class="btn-nav-painting hover-target" data-painting-idx="5" data-hover-type="text">06. Autumn Ember Walk</button>
+              <button class="btn-nav-painting hover-target" data-painting-idx="6" data-hover-type="text">07. Winter Reverie</button>
             </div>
           </div>
         </div>
 
-        <!-- Right Side: Rotating Paint Plinth Showcase -->
-        <div class="story-right formulation-showcase-container">
-          <div class="formulation-card-outer hover-target" data-hover-type="art-card">
-            <div class="formulation-card-inner">
-              <div class="formulation-glow"></div>
-              <img src="/assets/paint_can.png" alt="Formulation Canister" class="formulation-img">
-              <span class="formulation-detail-badge">24M AGED LIMESTONE BASE</span>
+        <div class="story-right collection-showcase-container">
+          <div class="painting-exhibit-card hover-target" data-hover-type="art-card" id="exhibit-painting-card">
+            <div class="painting-frame-outer">
+              <div class="painting-matte">
+                <div class="magnify-container" id="magnify-container">
+                  <img src="/assets/painting1.png" alt="Magnolia Symphony" id="exhibit-painting-img" class="exhibit-painting-img">
+                  <div class="texture-loupe" id="texture-loupe"></div>
+                </div>
+              </div>
+            </div>
+            <div class="painting-plaque">
+              <h3 id="exhibit-title">Magnolia Symphony</h3>
+              <p id="exhibit-meta">Acrylic on Canvas, 120 x 150cm (2026)</p>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- CHAPTER 4: THE CANVAS (ROOM VISUALIZER) -->
+    <!-- CHAPTER 4: THE ROOM VISUALIZER -->
     <div class="story-scene" id="scene-visualizer">
       <div class="story-wrapper scrollytelling-scene-wrap visualizer-scene-wrap">
-        <!-- Left Side: Room Preview Area -->
         <div class="visualizer-preview-area" id="visualizer-room">
-          <img src="/assets/bedroom.png" alt="Luxury Master Bedroom" class="room-background">
+          <img src="/assets/bedroom.png" alt="Luxury Master Bedroom" class="room-background" id="visualizer-room-bg">
           <div class="wall-color-overlay" id="wall-overlay"></div>
-          <div class="wall-paint-swipe" id="wall-paint-swipe"></div>
-          <div class="wall-texture-overlay limewash-texture" id="texture-limewash"></div>
-          <div class="wall-texture-overlay plaster-texture" id="texture-plaster"></div>
+          
+          <div class="hanging-painting-container" id="hanging-painting-container">
+            <div class="hanging-painting-shadow" id="hanging-shadow"></div>
+            <div class="hanging-painting-frame" id="hanging-frame">
+              <img src="/assets/painting4.png" alt="Hanging Masterpiece" id="hanging-painting-img" class="hanging-painting-img">
+              <div class="canvas-glare"></div>
+            </div>
+          </div>
+          
           <div class="lighting-overlay daylight" id="lighting-overlay"></div>
         </div>
 
-        <!-- Right Side: Configurator Controls Panel with Interactive Canister Widget -->
         <div class="visualizer-controls">
-          <h3 class="controls-heading">FINISH CONFIGURATOR</h3>
-          <p class="controls-desc">Unlid the canister, select a pigment, and paint the wall in real-time. Experience dynamic liquid stream pouring and roller paint swipe effects.</p>
+          <span class="section-tag" style="margin-bottom: 0.5rem;">CHAPTER 04 / EXHIBITION HALL</span>
+          <h3 class="controls-heading" style="margin-bottom: 0.8rem;">COLLECTOR'S CORNER</h3>
+          <p class="controls-desc" style="margin-bottom: 1rem;">Hang any of the seven masterpieces. Scale, reposition, adjust wall color, and swap lighting.</p>
           
-          <!-- Interactive Paint Canister Widget -->
-          <div class="canister-widget">
-            <div class="canister-wrapper hover-target" data-hover-type="art-card" id="interactive-canister">
-              <div class="canister-lid" id="canister-lid">
-                <div class="lid-knob"></div>
-                <div class="lid-rim"></div>
-              </div>
-              <div class="canister-liquid-pool" id="canister-liquid-pool">
-                <svg class="liquid-wave-svg" viewBox="0 0 100 30" preserveAspectRatio="none">
-                  <path class="liquid-wave-path" d="M0,15 C25,5 50,25 75,15 C88,10 94,12 100,15 L100,30 L0,30 Z"></path>
-                </svg>
-              </div>
-              <div class="canister-body" id="canister-body">
-                <div class="canister-label">
-                  <span class="label-brand">ATELIER</span>
-                  <span class="label-product">PIGMENTS</span>
-                  <div class="label-color-name" id="canister-color-label">Sage Olive</div>
-                </div>
-                <div class="canister-shine"></div>
-              </div>
-            </div>
-
-            <!-- Canister Dashboard Actions & Color Swatches -->
-            <div class="canister-controls-dashboard">
-              <div class="canister-state-badges">
-                <span class="state-badge sealed" id="can-state-badge">SEALED CANISTER</span>
-              </div>
-              
-              <div class="dashboard-action-btns">
-                <button class="btn-dashboard hover-target" data-hover-type="magnetic" id="btn-open-can">UNLID CANISTER</button>
-                <button class="btn-dashboard hover-target" data-hover-type="magnetic" id="btn-close-can" disabled>SEAL CANISTER</button>
-              </div>
-              
-              <div class="dashboard-color-selector">
-                <button class="dash-color-dot active hover-target" data-hover-type="magnetic" data-color="#4a544c" data-color-name="Sage Olive" data-color-desc="An earthy organic sage green with gray undertones" style="background-color: #4a544c;" aria-label="Sage Olive"></button>
-                <button class="dash-color-dot hover-target" data-hover-type="magnetic" data-color="#c8bfae" data-color-name="Tuscan Sand" data-color-desc="A warm, chalky desert sand tone" style="background-color: #c8bfae;" aria-label="Tuscan Sand"></button>
-                <button class="dash-color-dot hover-target" data-hover-type="magnetic" data-color="#9f5b49" data-color-name="Tuscan Earth" data-color-desc="A deep, baked Mediterranean red-orange clay" style="background-color: #9f5b49;" aria-label="Tuscan Earth"></button>
-                <button class="dash-color-dot hover-target" data-hover-type="magnetic" data-color="#1d2e44" data-color-name="Deep Côte d'Azur" data-color-desc="A royal maritime navy that absorbs highlights" style="background-color: #1d2e44;" aria-label="Côte d'Azur"></button>
-                <button class="dash-color-dot hover-target" data-hover-type="magnetic" data-color="#242424" data-color-name="Obsidian Charcoal" data-color-desc="A rich carbon graphite black with charcoal depth" style="background-color: #242424;" aria-label="Obsidian Charcoal"></button>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Paint Finish Selector -->
-          <div class="control-group" style="margin-top: 1.5rem;">
-            <label class="control-label">SELECT WALL FINISH</label>
-            <div class="frame-options">
-              <button class="frame-btn active hover-target" data-finish="limewash" data-hover-type="magnetic">Limewash Mineral</button>
-              <button class="frame-btn hover-target" data-finish="plaster" data-hover-type="magnetic">Venetian Plaster</button>
-              <button class="frame-btn hover-target" data-finish="matte" data-hover-type="magnetic">Velvet Matte</button>
-            </div>
-          </div>
-
-          <!-- Lighting Selector -->
           <div class="control-group">
-            <label class="control-label">LIGHTING CONDITION</label>
-            <div class="light-options">
-              <button class="light-btn active hover-target" data-light="daylight" data-hover-type="magnetic">Morning Daylight</button>
-              <button class="light-btn hover-target" data-light="warm" data-hover-type="magnetic">Sunset Ambient</button>
-              <button class="light-btn hover-target" data-light="spotlight" data-hover-type="magnetic">Art Spotlight</button>
+            <label class="control-label">SELECT PAINTING</label>
+            <div class="painting-select-buttons">
+              <button class="paint-select-btn active hover-target" data-src="/assets/painting4.png" data-name="Rajasthani Goddess" data-price="5200" data-hover-type="magnetic">Rajasthani Goddess</button>
+              <button class="paint-select-btn hover-target" data-src="/assets/painting1.png" data-name="Magnolia Symphony" data-price="4800" data-hover-type="magnetic">Magnolia Symphony</button>
+              <button class="paint-select-btn hover-target" data-src="/assets/painting6.png" data-name="Autumn Ember Walk" data-price="3600" data-hover-type="magnetic">Autumn Ember Walk</button>
+              <button class="paint-select-btn hover-target" data-src="/assets/painting5.png" data-name="Ember Introspection" data-price="2800" data-hover-type="magnetic">Ember Introspection</button>
+              <button class="paint-select-btn hover-target" data-src="/assets/painting7.png" data-name="Winter Reverie" data-price="3400" data-hover-type="magnetic">Winter Reverie</button>
             </div>
           </div>
 
-          <!-- Display Details & Purchase -->
+          <div class="control-grid-2col">
+            <div class="control-group">
+              <label class="control-label">CANVAS SCALE (<span id="canvas-scale-label">90%</span>)</label>
+              <input type="range" id="canvas-scale-slider" min="45" max="120" value="90" class="studio-slider">
+            </div>
+            <div class="control-group">
+              <label class="control-label">VERTICAL (<span id="canvas-height-label">0px</span>)</label>
+              <input type="range" id="canvas-height-slider" min="-100" max="60" value="0" class="studio-slider">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">WALL COLOR</label>
+            <div class="wall-color-selector">
+              <button class="wall-color-dot active hover-target" data-hover-type="magnetic" data-color="#181818" style="background-color: #181818;"></button>
+              <button class="wall-color-dot hover-target" data-hover-type="magnetic" data-color="#dfdcd6" style="background-color: #dfdcd6;"></button>
+              <button class="wall-color-dot hover-target" data-hover-type="magnetic" data-color="#3d4943" style="background-color: #3d4943;"></button>
+              <button class="wall-color-dot hover-target" data-hover-type="magnetic" data-color="#2a333f" style="background-color: #2a333f;"></button>
+              <button class="wall-color-dot hover-target" data-hover-type="magnetic" data-color="#72584c" style="background-color: #72584c;"></button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">ROOM</label>
+            <div class="room-options">
+              <button class="room-btn active hover-target" data-room="/assets/bedroom.png" data-hover-type="magnetic">Bedroom</button>
+              <button class="room-btn hover-target" data-room="/assets/living_room.png" data-hover-type="magnetic">Living Room</button>
+            </div>
+          </div>
+          
+          <div class="control-group">
+            <label class="control-label">LIGHTING</label>
+            <div class="light-options">
+              <button class="light-btn active hover-target" data-light="daylight" data-hover-type="magnetic">Daylight</button>
+              <button class="light-btn hover-target" data-light="warm" data-hover-type="magnetic">Sunset</button>
+              <button class="light-btn hover-target" data-light="spotlight" data-hover-type="magnetic">Spotlight</button>
+            </div>
+          </div>
+
           <div class="visualizer-purchase-card">
             <div class="card-art-info">
-              <h4 id="vis-art-title">Roman Limewash</h4>
-              <p id="vis-art-price">$185 / 5 Litres</p>
+              <h4 id="vis-art-title">Rajasthani Goddess (Original)</h4>
+              <p id="vis-art-price">$5,200</p>
             </div>
-            <button class="btn btn-primary hover-target" data-hover-type="magnetic" id="vis-purchase-btn">ADD SELECT TO BAG</button>
+            <button class="btn btn-primary hover-target" data-hover-type="magnetic" id="vis-purchase-btn">ACQUIRE</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- CHAPTER 5: THE CURATION (SWATCH CATALOG) -->
+    <!-- CHAPTER 5: THE ACQUISITIONS (CATALOG) -->
     <div class="story-scene" id="scene-catalog">
       <div class="catalog-scene-wrapper">
-        <div class="section-header" style="margin-bottom: 3.5rem;">
+        <div class="section-header" style="margin-bottom: 2rem;">
           <span class="section-tag">CHAPTER 05 / CURATION</span>
-          <h2 class="section-title white-title-3d">CURATE YOUR ATELIER SWATCHES</h2>
+          <h2 class="section-title white-title-3d">THE COLLECTOR'S CATALOGUE</h2>
           <div class="section-divider"></div>
         </div>
 
         <div class="gallery-grid container">
-          <!-- Paint Can 1 (Matte) -->
-          <div class="gallery-item hover-target" data-hover-type="art-card" data-id="paint-matte" data-name="Velvet Matte Finish" data-price="145" data-img="/assets/paint_can.png">
+          <!-- Rajasthani Goddess -->
+          <div class="gallery-item hover-target" data-hover-type="art-card" data-id="goddess-original" data-name="Rajasthani Goddess" data-price="5200" data-img="/assets/painting4.png">
             <div class="gallery-item-inner catalog-card-inner">
-              <div class="painting-frame paint-can-frame">
-                <div class="paint-canister-mini" id="mini-can-matte">
-                  <div class="mini-lid"><div class="mini-knob"></div></div>
-                  <div class="mini-liquid-pool" style="background-color: #242424;"></div>
-                  <div class="mini-body"><div class="mini-label">VELVET MATTE</div></div>
-                </div>
+              <div class="painting-frame catalog-painting-frame">
+                <img src="/assets/painting4.png" alt="Rajasthani Goddess" class="catalog-painting-img">
               </div>
               <div class="painting-details">
                 <div class="painting-info-left">
-                  <h3 class="painting-title">Velvet Matte</h3>
-                  <p class="painting-meta">Chalky, flat light absorption</p>
-                  <div class="swatch-color-circles">
-                    <span class="color-dot-preview hover-target" data-hover-type="magnetic" data-color="#242424" style="background-color: #242424;"></span>
-                    <span class="color-dot-preview hover-target" data-hover-type="magnetic" data-color="#c8bfae" style="background-color: #c8bfae;"></span>
-                    <span class="color-dot-preview hover-target" data-hover-type="magnetic" data-color="#4a544c" style="background-color: #4a544c;"></span>
+                  <h3 class="painting-title">Rajasthani Goddess</h3>
+                  <p class="painting-meta">Acrylic on Linen, 100 x 130cm</p>
+                  <div class="purchase-type-container">
+                    <select class="catalog-type-select">
+                      <option value="original" data-price="5200">Original — $5,200</option>
+                      <option value="print" data-price="320">Signed Print — $320</option>
+                    </select>
                   </div>
                 </div>
                 <div class="painting-info-right">
-                  <span class="painting-price">$145</span>
-                  <button class="btn-add-to-cart hover-target" data-hover-type="magnetic" aria-label="Add Velvet Matte to Cart">ADD TO BAG</button>
+                  <span class="painting-price">$5,200</span>
+                  <button class="btn-add-to-cart hover-target" data-hover-type="magnetic">COLLECT</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Paint Can 2 (Limewash) -->
-          <div class="gallery-item hover-target" data-hover-type="art-card" data-id="paint-limewash" data-name="Roman Limewash" data-price="185" data-img="/assets/paint_can.png">
+          <!-- Magnolia Symphony -->
+          <div class="gallery-item hover-target" data-hover-type="art-card" data-id="magnolia-original" data-name="Magnolia Symphony" data-price="4800" data-img="/assets/painting1.png">
             <div class="gallery-item-inner catalog-card-inner">
-              <div class="painting-frame paint-can-frame">
-                <div class="paint-canister-mini" id="mini-can-limewash">
-                  <div class="mini-lid"><div class="mini-knob"></div></div>
-                  <div class="mini-liquid-pool" style="background-color: #c8bfae;"></div>
-                  <div class="mini-body"><div class="mini-label">ROMAN LIMEWASH</div></div>
-                </div>
+              <div class="painting-frame catalog-painting-frame">
+                <img src="/assets/painting1.png" alt="Magnolia Symphony" class="catalog-painting-img">
               </div>
               <div class="painting-details">
                 <div class="painting-info-left">
-                  <h3 class="painting-title">Roman Limewash</h3>
-                  <p class="painting-meta">Textured slaked mineral coat</p>
-                  <div class="swatch-color-circles">
-                    <span class="color-dot-preview hover-target" data-hover-type="magnetic" data-color="#c8bfae" style="background-color: #c8bfae;"></span>
-                    <span class="color-dot-preview hover-target" data-hover-type="magnetic" data-color="#9f5b49" style="background-color: #9f5b49;"></span>
-                    <span class="color-dot-preview hover-target" data-hover-type="magnetic" data-color="#1d2e44" style="background-color: #1d2e44;"></span>
+                  <h3 class="painting-title">Magnolia Symphony</h3>
+                  <p class="painting-meta">Acrylic on Canvas, 120 x 150cm</p>
+                  <div class="purchase-type-container">
+                    <select class="catalog-type-select">
+                      <option value="original" data-price="4800">Original — $4,800</option>
+                      <option value="print" data-price="250">Signed Print — $250</option>
+                    </select>
                   </div>
                 </div>
                 <div class="painting-info-right">
-                  <span class="painting-price">$185</span>
-                  <button class="btn-add-to-cart hover-target" data-hover-type="magnetic" aria-label="Add Roman Limewash to Cart">ADD TO BAG</button>
+                  <span class="painting-price">$4,800</span>
+                  <button class="btn-add-to-cart hover-target" data-hover-type="magnetic">COLLECT</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Paint Can 3 (Plaster) -->
-          <div class="gallery-item hover-target" data-hover-type="art-card" data-id="paint-plaster" data-name="Venetian Plaster" data-price="260" data-img="/assets/paint_can.png">
+          <!-- Autumn Ember Walk -->
+          <div class="gallery-item hover-target" data-hover-type="art-card" data-id="autumn-original" data-name="Autumn Ember Walk" data-price="3600" data-img="/assets/painting6.png">
             <div class="gallery-item-inner catalog-card-inner">
-              <div class="painting-frame paint-can-frame">
-                <div class="paint-canister-mini" id="mini-can-plaster">
-                  <div class="mini-lid"><div class="mini-knob"></div></div>
-                  <div class="mini-liquid-pool" style="background-color: #4a544c;"></div>
-                  <div class="mini-body"><div class="mini-label">VENETIAN PLASTER</div></div>
-                </div>
+              <div class="painting-frame catalog-painting-frame">
+                <img src="/assets/painting6.png" alt="Autumn Ember Walk" class="catalog-painting-img">
               </div>
               <div class="painting-details">
                 <div class="painting-info-left">
-                  <h3 class="painting-title">Venetian Plaster</h3>
-                  <p class="painting-meta">Polished marble dust gloss</p>
-                  <div class="swatch-color-circles">
-                    <span class="color-dot-preview hover-target" data-hover-type="magnetic" data-color="#4a544c" style="background-color: #4a544c;"></span>
-                    <span class="color-dot-preview hover-target" data-hover-type="magnetic" data-color="#242424" style="background-color: #242424;"></span>
-                    <span class="color-dot-preview hover-target" data-hover-type="magnetic" data-color="#9f5b49" style="background-color: #9f5b49;"></span>
+                  <h3 class="painting-title">Autumn Ember Walk</h3>
+                  <p class="painting-meta">Acrylic on Canvas, 90 x 120cm</p>
+                  <div class="purchase-type-container">
+                    <select class="catalog-type-select">
+                      <option value="original" data-price="3600">Original — $3,600</option>
+                      <option value="print" data-price="250">Signed Print — $250</option>
+                    </select>
                   </div>
                 </div>
                 <div class="painting-info-right">
-                  <span class="painting-price">$260</span>
-                  <button class="btn-add-to-cart hover-target" data-hover-type="magnetic" aria-label="Add Venetian Plaster to Cart">ADD TO BAG</button>
+                  <span class="painting-price">$3,600</span>
+                  <button class="btn-add-to-cart hover-target" data-hover-type="magnetic">COLLECT</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Winter Reverie -->
+          <div class="gallery-item hover-target" data-hover-type="art-card" data-id="winter-original" data-name="Winter Reverie" data-price="3400" data-img="/assets/painting7.png">
+            <div class="gallery-item-inner catalog-card-inner">
+              <div class="painting-frame catalog-painting-frame">
+                <img src="/assets/painting7.png" alt="Winter Reverie" class="catalog-painting-img">
+              </div>
+              <div class="painting-details">
+                <div class="painting-info-left">
+                  <h3 class="painting-title">Winter Reverie</h3>
+                  <p class="painting-meta">Acrylic on Canvas, 80 x 100cm</p>
+                  <div class="purchase-type-container">
+                    <select class="catalog-type-select">
+                      <option value="original" data-price="3400">Original — $3,400</option>
+                      <option value="print" data-price="250">Signed Print — $250</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="painting-info-right">
+                  <span class="painting-price">$3,400</span>
+                  <button class="btn-add-to-cart hover-target" data-hover-type="magnetic">COLLECT</button>
                 </div>
               </div>
             </div>
@@ -371,11 +428,11 @@
 
   </div>
 
-  <!-- PREMIUM MINI Swatch DRAWER -->
+  <!-- PREMIUM MINI CART DRAWER -->
   <div class="cart-drawer-overlay" id="cart-overlay"></div>
   <div class="cart-drawer" id="cart-drawer">
     <div class="cart-drawer-header">
-      <h3>CURATED SWATCH BAG (<span id="cart-count">0</span>)</h3>
+      <h3>COLLECTED WORKS (<span id="cart-count">0</span>)</h3>
       <button class="cart-close hover-target" id="cart-close-btn" data-hover-type="magnetic" aria-label="Close Cart">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -383,24 +440,19 @@
         </svg>
       </button>
     </div>
-    
-    <!-- Cart Items Scroll Area -->
     <div class="cart-items-container" id="cart-items">
-      <!-- Dynamically filled by JS -->
       <div class="cart-empty-message">
         <p>Your curated selection is empty.</p>
-        <button class="btn btn-secondary cart-close hover-target" data-hover-type="text" style="margin-top: 20px; display: inline-block;">BROWSE FINISHES</button>
+        <button class="btn btn-secondary cart-close hover-target" data-hover-type="text" style="margin-top: 20px; display: inline-block;">EXPLORE ARTWORKS</button>
       </div>
     </div>
-    
-    <!-- Cart Footer Purchase Area -->
     <div class="cart-drawer-footer">
       <div class="cart-total-row">
-        <span>SUBTOTAL</span>
+        <span>ESTIMATED TOTAL</span>
         <span class="total-price" id="cart-subtotal">$0</span>
       </div>
-      <p class="cart-tax-notice">Premium shipping and vat calculated at checkout.</p>
-      <button class="btn btn-primary checkout-btn hover-target" data-hover-type="magnetic" id="checkout-btn">PROCEED TO SECURE CHECKOUT</button>
+      <p class="cart-tax-notice">Premium white-glove crate shipping calculated at invoice.</p>
+      <button class="btn btn-primary checkout-btn hover-target" data-hover-type="magnetic" id="checkout-btn">ACQUIRE SELECTIONS</button>
     </div>
   </div>
 

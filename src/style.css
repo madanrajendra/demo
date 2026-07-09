@@ -4,20 +4,20 @@
 
 /* --- Custom Variables & Tokens --- */
 :root {
-  --color-bg-dark: #090909;
+  --color-bg-dark: #070707;
   --color-bg-panel: #111111;
-  --color-bg-card: #161616;
+  --color-bg-card: #151515;
   
   --color-gold: #c5a880;
   --color-gold-bright: #d4af37;
   --color-gold-pale: #e5d5be;
   
   --color-text-primary: #ffffff;
-  --color-text-secondary: #a8a8a8;
-  --color-text-muted: #5e5e5e;
+  --color-text-secondary: #c2c2c2;
+  --color-text-muted: #6b6b6b;
   
   --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
   
   --transition-smooth: all 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-fast: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1982,5 +1982,666 @@ a {
   
   .cart-drawer {
     width: 100vw;
+  }
+}
+
+/* ==========================================================================
+   AURA CANVAS CUSTOM GALLERY & PAINT STUDIO COMPONENT STYLES
+   ========================================================================== */
+
+/* --- Gilded Museum Frame --- */
+.painting-museum-frame {
+  position: relative;
+  width: 420px;
+  height: 520px;
+  border: 15px solid #141414; /* Outer wood profile */
+  outline: 1.5px solid rgba(197, 168, 128, 0.45); /* Gilded border line */
+  box-shadow: 
+    0 35px 75px -10px rgba(0,0,0,0.9), 
+    0 0 1px 2px rgba(197, 168, 128, 0.15),
+    inset 0 0 30px rgba(0,0,0,0.7);
+  background-color: #111111;
+  padding: 26px; /* Mat mount margin */
+  transition: transform 0.15s ease-out;
+  transform-style: preserve-3d;
+}
+
+.painting-museum-frame::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 1.5px solid #c5a880; /* Inner gold bevel strip */
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.85;
+}
+
+.canvas-matte {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #f7f3e8; /* Fine off-white canvas mount card */
+  box-shadow: inset 0 3px 8px rgba(0,0,0,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 8%;
+}
+
+.canvas-matte::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.05) 100%);
+  pointer-events: none;
+}
+
+.hero-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateZ(20px);
+}
+
+.hero-art-showcase:hover .hero-art-img {
+  transform: translateZ(35px) scale(1.03);
+}
+
+/* --- Chapter 2: Drawing Studio Styles --- */
+.studio-scene-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 3.5rem;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  padding: 0 8%;
+}
+
+.studio-controls {
+  margin-top: 1.5rem;
+  background-color: var(--color-bg-panel);
+  border: var(--border-gold-tint);
+  padding: 1.5rem;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.studio-colors {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.studio-color-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: none;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.studio-color-dot.active {
+  border-color: #ffffff;
+  transform: scale(1.2);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.studio-slider {
+  width: 100%;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.06);
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+  margin: 12px 0 6px 0;
+}
+
+.studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  cursor: none;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+  background: var(--color-gold-bright);
+}
+
+.studio-canvas-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.studio-canvas-frame {
+  position: relative;
+  width: 480px;
+  height: 480px;
+  background-color: #faf7f0;
+  box-shadow: 
+    0 30px 65px -10px rgba(0,0,0,0.9), 
+    0 0 1px 1.5px rgba(255,255,255,0.04);
+  padding: 24px;
+  border: 15px solid #1a1a1a; /* Wood Frame */
+}
+
+.canvas-wood-border {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  border: 1px dashed rgba(197, 168, 128, 0.3);
+  pointer-events: none;
+}
+
+#studio-drawing-canvas {
+  width: 100%;
+  height: 100%;
+  background-color: #faf7f0;
+  cursor: none;
+  display: block;
+  filter: url(#impasto-filter); /* Core heavy paint 3D shader */
+}
+
+.canvas-instructions {
+  position: absolute;
+  bottom: 35px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  color: rgba(0, 0, 0, 0.22);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* --- Chapter 3: Gallery Exhibition Styles --- */
+.collection-scene-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 3.5rem;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  padding: 0 8%;
+}
+
+.collection-navigator {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.btn-nav-painting {
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  color: var(--color-text-secondary);
+  cursor: none;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid transparent;
+  transition: var(--transition-fast);
+  text-transform: uppercase;
+}
+
+.btn-nav-painting.active {
+  color: var(--color-gold-bright);
+  border-bottom-color: var(--color-gold);
+  padding-left: 0.5rem;
+  font-weight: 500;
+}
+
+.painting-exhibit-card {
+  perspective: 1000px;
+  width: 440px;
+}
+
+.painting-frame-outer {
+  border: 18px solid #141414;
+  background-color: #111111;
+  padding: 24px;
+  box-shadow: 
+    0 35px 70px rgba(0,0,0,0.85),
+    0 0 1px 1px rgba(255,255,255,0.06);
+}
+
+.painting-matte {
+  background-color: #f5f1e6;
+  padding: 10px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.magnify-container {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+}
+
+.exhibit-painting-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* Texture Loupe Magnifier */
+.texture-loupe {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 
+    0 15px 30px rgba(0,0,0,0.55), 
+    inset 0 0 15px rgba(0,0,0,0.35);
+  pointer-events: none;
+  display: none;
+  z-index: 10;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-color: #111111;
+}
+
+.painting-plaque {
+  margin-top: 1.5rem;
+  text-align: center;
+  border: var(--border-gold-tint);
+  padding: 0.8rem;
+  background-color: rgba(255,255,255,0.01);
+}
+
+.painting-plaque h3 {
+  font-size: 1.25rem;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+
+.painting-plaque p {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--color-gold);
+  margin-top: 0.3rem;
+  text-transform: uppercase;
+}
+
+/* --- Chapter 4: Exhibition Placement Room Visualizer --- */
+.control-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 1.2rem;
+}
+
+.control-grid-2col .control-group {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.painting-select-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.paint-select-btn {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--color-text-secondary);
+  padding: 0.8rem 1.2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-align: left;
+  transition: var(--transition-fast);
+  cursor: none;
+}
+
+.paint-select-btn.active, .paint-select-btn:hover {
+  border-color: var(--color-gold);
+  color: #fff;
+  background-color: rgba(197, 168, 128, 0.05);
+}
+
+.room-options {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.room-btn {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--color-text-secondary);
+  padding: 0.6rem 1.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  transition: var(--transition-fast);
+  cursor: none;
+  flex: 1;
+}
+
+.room-btn.active, .room-btn:hover {
+  border-color: var(--color-gold);
+  color: #fff;
+  background-color: rgba(197, 168, 128, 0.04);
+}
+
+.wall-color-selector {
+  display: flex;
+  gap: 1rem;
+}
+
+.wall-color-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: none;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.wall-color-dot.active {
+  border-color: var(--color-gold-bright);
+  transform: scale(1.2);
+}
+
+/* Hanging Canvas elements */
+.hanging-painting-container {
+  position: absolute;
+  z-index: 3;
+  width: 140px; /* Base, adjusted dynamically in JS */
+  height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  pointer-events: none;
+  transition: transform 0.1s ease-out;
+}
+
+.hanging-painting-shadow {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.65);
+  filter: blur(15px);
+  z-index: 1;
+  transform: translateZ(-20px);
+  transition: transform 0.1s ease-out;
+}
+
+.hanging-painting-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 6px solid #141414; /* Miniature frame */
+  outline: 0.5px solid rgba(197, 168, 128, 0.45);
+  background-color: #111;
+  padding: 8px;
+  z-index: 2;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.6);
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+}
+
+.hanging-painting-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.canvas-glare {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 40%);
+  pointer-events: none;
+}
+
+/* --- Chapter 5: Boutique acquisitions Catalog --- */
+.catalog-painting-frame {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  background-color: #0c0c0c;
+  border: 1px solid rgba(255,255,255,0.03);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.catalog-painting-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-item:hover .catalog-painting-img {
+  transform: scale(1.04);
+}
+
+.purchase-type-container {
+  margin-top: 0.6rem;
+}
+
+.catalog-type-select {
+  background-color: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--color-text-secondary);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.65rem;
+  font-family: var(--font-sans);
+  letter-spacing: 0.05em;
+  width: 100%;
+  outline: none;
+  cursor: none;
+  transition: border-color 0.25s ease;
+}
+
+.catalog-type-select:hover {
+  border-color: var(--color-gold);
+}
+
+/* Mini Canister Overrides (we hid them but kept definitions so catalog styles remain robust) */
+.swatch-color-circles { display: none !important; }
+
+/* Desktop adjustments for Studio Drawing canvas */
+@media (max-height: 850px) and (min-width: 1025px) {
+  .studio-canvas-frame {
+    width: 380px;
+    height: 380px;
+  }
+  .magnify-container {
+    height: 300px;
+  }
+  .painting-exhibit-card {
+    width: 360px;
+  }
+}
+
+/* ==========================================================================
+   HERO FLOATING GALLERY CAROUSEL
+   ========================================================================== */
+.particle-rain-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-carousel-container {
+  flex: 0.9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  perspective: 1200px;
+}
+
+.hero-carousel-track {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+
+.carousel-card {
+  width: 240px;
+  height: 320px;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+
+.carousel-card:nth-child(1) {
+  transform: rotateY(12deg) translateZ(-40px) scale(0.92);
+  opacity: 0.7;
+}
+
+.carousel-card:nth-child(2) {
+  transform: rotateY(0deg) translateZ(30px) scale(1.08);
+  z-index: 10;
+  opacity: 1;
+}
+
+.carousel-card:nth-child(3) {
+  transform: rotateY(-12deg) translateZ(-40px) scale(0.92);
+  opacity: 0.7;
+}
+
+.carousel-card:hover {
+  transform: rotateY(0deg) translateZ(40px) scale(1.1) !important;
+  opacity: 1 !important;
+  z-index: 20;
+}
+
+.carousel-card-inner {
+  width: 100%;
+  height: 100%;
+  border: 10px solid #141414;
+  outline: 1px solid rgba(197, 168, 128, 0.35);
+  box-shadow:
+    0 30px 60px -10px rgba(0,0,0,0.9),
+    0 0 1px 1.5px rgba(197, 168, 128, 0.1);
+  overflow: hidden;
+  background-color: #111;
+  padding: 8px;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.carousel-card-inner::before {
+  content: '';
+  position: absolute;
+  top: 4px; left: 4px; right: 4px; bottom: 4px;
+  border: 1px solid rgba(197, 168, 128, 0.5);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.carousel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.carousel-card:hover .carousel-img {
+  transform: scale(1.06);
+}
+
+.carousel-indicators {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+}
+
+.carousel-dot.active {
+  background-color: var(--color-gold);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* Gallery grid - 4 columns for expanded catalog */
+.gallery-grid {
+  grid-template-columns: repeat(4, 1fr) !important;
+}
+
+@media (max-width: 1200px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-carousel-track {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .carousel-card {
+    transform: none !important;
+    opacity: 1 !important;
+    width: 200px;
+    height: 260px;
+  }
+}
+
+@media (max-height: 850px) and (min-width: 1025px) {
+  .carousel-card {
+    width: 180px;
+    height: 240px;
+  }
+  .hero-carousel-track {
+    gap: 1.2rem;
+  }
+  .painting-select-buttons {
+    max-height: 140px;
+    overflow-y: auto;
   }
 }
